@@ -1,12 +1,19 @@
-<div class="signup">
-  <p class="title">Get new notes in your inbox</p>
-  <p class="copy">No spam. Unsubscribe anytime.</p>
-  <form action="#" method="POST">
-    <label class="sr-only" for="signup-email">Email address</label>
-    <input id="signup-email" type="email" name="email" required placeholder="your@email.com" />
-    <button type="submit">Subscribe</button>
-  </form>
-</div>
+---
+import newsletter from '../data/newsletter.json';
+// Until a Kit form number is set there is nowhere to send an address, so the box is not shown at all.
+const id = String(newsletter.kitFormId || '').replace(/\D/g, '');
+---
+{id && (
+  <div class="signup">
+    <p class="title">Get new notes in your inbox</p>
+    <p class="copy">No spam. Unsubscribe anytime.</p>
+    <form action={`https://app.kit.com/forms/${id}/subscriptions`} method="post">
+      <label class="sr-only" for="signup-email">Email address</label>
+      <input id="signup-email" type="email" name="email_address" autocomplete="email" required placeholder="your@email.com" />
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+)}
 
 <style>
   .signup { max-width: 32rem; padding: 2rem; border: 1px solid #e8e8ed; border-radius: 16px; }

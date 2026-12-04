@@ -16,7 +16,7 @@ Ahmad Farooq builds websites and the systems behind them: internal tools, automa
 
 - [Zotir Labs](https://ahmadfarooq.vercel.app/work/zotir-labs): Brand, design system and website for a web agency
 - [Kaivex Systems](https://ahmadfarooq.vercel.app/work/kaivex): E-commerce growth agency website rebuilt as a multi-page store-first site
-- [Kai](https://ahmadfarooq.vercel.app/work/kai): 10-agent AI platform for outreach, habits, CRM and chat
+- [Kai](https://ahmadfarooq.vercel.app/work/kai): Local AI assistant for finding leads, drafting outreach and follow-ups, with human approval before anything is sent
 - [Blackbox](https://ahmadfarooq.vercel.app/work/blackbox): Landing page conversion scanner
 
 ## Optional

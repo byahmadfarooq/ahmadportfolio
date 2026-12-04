@@ -57,6 +57,13 @@ const { Content, frontmatter } = mod;
   .prose :global(figure.scroll .frame img) { border: 0; border-radius: 0; box-shadow: none; }
   .prose :global(figure.phone) { text-align: center; }
   .prose :global(figure.phone img) { max-width: 300px; margin: 0 auto; border-radius: 30px; }
+  .prose :global(figure video) { width: 100%; height: auto; display: block; border-radius: 22px; border: 1px solid #e8e8ed; box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 12px 32px rgba(0,0,0,.06); }
+  .prose :global(ul) { max-width: 40rem; padding-left: 1.2rem; color: #3a3a3c; line-height: 1.8; font-size: 1.05rem; list-style: disc; margin: 0 0 1.5rem; }
+  .prose :global(li) { margin: 0 0 .5rem; }
+  .prose :global(.phones) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; align-items: start; margin: 2rem 0 3rem; }
+  .prose :global(.phones figure) { margin: 0; }
+  .prose :global(.phones figcaption) { text-align: center; }
+  @media (max-width: 680px) { .prose :global(.phones) { grid-template-columns: 1fr; max-width: 300px; } }
   .case-cta { margin-top: 6rem; padding: 3rem 0; border-top: 1px solid #e8e8ed; }
   .case-cta p { margin: 0 0 .7rem; font-family: 'Bricolage Grotesque', sans-serif; font-size: 2rem; font-weight: 700; }
   @media (max-width: 680px) { .case-section { grid-template-columns: 1fr; gap: 1rem; } }

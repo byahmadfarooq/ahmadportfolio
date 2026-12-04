@@ -15,28 +15,37 @@ const timelines = ['As soon as possible', 'In the next few months', 'Just explor
     <h1 class="display">Tell me what you need</h1>
     <p class="sub">Three quick questions, then pick a time. Takes a minute.</p>
 
-    <div class="booking-step">
-      <h2 id="q1">1. What are you looking to build?</h2>
-      <div class="chips" role="group" aria-labelledby="q1">
-        {services.map((s) => <button class="chip" type="button" aria-pressed="false" data-build data-value={s}>{s}</button>)}
+    <div class="progress" role="progressbar" aria-label="Questions answered" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i id="bar"></i></div>
+    <div class="chat" aria-live="polite">
+      <div class="turn" id="step-1">
+        <p class="ask" id="q1">What are you looking to build? Pick all that fit.</p>
+        <div class="answer">
+          <div class="chips" role="group" aria-labelledby="q1">
+            {services.map((s) => <button class="chip" type="button" aria-pressed="false" data-build data-value={s}>{s}</button>)}
+          </div>
+          <button class="next" id="next-1" type="button" disabled>Next</button>
+        </div>
+        <button class="said" type="button" data-change="1" hidden></button>
       </div>
-    </div>
 
-    <div class="booking-step" id="step-2" hidden>
-      <h2 id="q2">2. What's your timeline?</h2>
-      <div class="chips" role="group" aria-labelledby="q2">
-        {timelines.map((s) => <button class="chip" type="button" aria-pressed="false" data-timeline data-value={s}>{s}</button>)}
+      <div class="turn" id="step-2" hidden>
+        <p class="ask" id="q2">When do you want it?</p>
+        <div class="answer">
+          <div class="chips" role="group" aria-labelledby="q2">
+            {timelines.map((s) => <button class="chip" type="button" aria-pressed="false" data-timeline data-value={s}>{s}</button>)}
+          </div>
+        </div>
+        <button class="said" type="button" data-change="2" hidden></button>
       </div>
-    </div>
 
-    <div class="booking-step" id="step-3" hidden>
-      <label for="project-details">3. Anything specific I should know? <span class="optional">optional</span></label>
-      <textarea id="project-details" placeholder="What are you working on? The more context, the better the call."></textarea>
-    </div>
-
-    <div class="booking-step" id="calendar-step" hidden>
-      <h2>Pick a time</h2>
-      <button class="primary-button" id="show-calendar" type="button">Show me your calendar</button>
+      <div class="turn" id="step-3" hidden>
+        <label class="ask" for="project-details">Anything I should know before we talk?</label>
+        <div class="answer">
+          <textarea id="project-details" placeholder="A link, a deadline, what is not working. Leave it empty if you like."></textarea>
+          <button class="next" id="show-calendar" type="button">Pick a time</button>
+        </div>
+        <button class="said" type="button" data-change="3" hidden></button>
+      </div>
     </div>
 
     <div class="calendar-area" id="calendar-area" hidden>
@@ -52,47 +61,74 @@ const timelines = ['As soon as possible', 'In the next few months', 'Just explor
 
 <script>
   declare global { interface Window { Cal: any } }
+  const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!;
   const buildChips = [...document.querySelectorAll<HTMLButtonElement>('[data-build]')];
   const timeChips = [...document.querySelectorAll<HTMLButtonElement>('[data-timeline]')];
-  const step2 = document.querySelector<HTMLElement>('#step-2')!;
-  const step3 = document.querySelector<HTMLElement>('#step-3')!;
-  const calStep = document.querySelector<HTMLElement>('#calendar-step')!;
-  const calArea = document.querySelector<HTMLElement>('#calendar-area')!;
-  const textarea = document.querySelector<HTMLTextAreaElement>('#project-details')!;
+  const calArea = $('#calendar-area');
+  const textarea = $<HTMLTextAreaElement>('#project-details');
+  const next1 = $<HTMLButtonElement>('#next-1');
   const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
   const reveal = (el: HTMLElement) => {
-    if (!el.hidden) return;
     el.hidden = false;
-    if (!reducedMotion()) el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 400, easing: 'ease-out' });
+    if (!reducedMotion()) el.animate([{ opacity: 0, transform: 'translateY(10px)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 350, easing: 'ease-out' });
   };
-  const hide = (el: HTMLElement) => { el.hidden = true; };
-  const selectedBuild = () => buildChips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.value!);
-  const selectedTimeline = () => { const c = timeChips.find((c) => c.getAttribute('aria-pressed') === 'true'); return c ? c.dataset.value! : ''; };
+  const picked = (chips: HTMLButtonElement[]) => chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.value!);
+  const progress = (n: number) => {
+    $('#bar').style.width = `${(n / 3) * 100}%`;
+    $('.progress').setAttribute('aria-valuenow', String(n));
+  };
+  // An answered question folds into a reply bubble that can be tapped to change it.
+  const answer = (n: number, text: string) => {
+    const turn = $(`#step-${n}`);
+    turn.querySelector<HTMLElement>('.answer')!.hidden = true;
+    const said = turn.querySelector<HTMLElement>('.said')!;
+    said.textContent = text;
+    said.setAttribute('aria-label', `Your answer: ${text}. Change it`);
+    reveal(said);
+    progress(n);
+    if (n < 3) {
+      const next = $(`#step-${n + 1}`);
+      reveal(next);
+      // Keep keyboard and screen reader users on the next question, not back at the top of the page.
+      next.tabIndex = -1;
+      next.focus({ preventScroll: true });
+      next.scrollIntoView({ block: 'nearest' });
+    }
+  };
 
   buildChips.forEach((chip) => chip.addEventListener('click', () => {
     chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
-    if (selectedBuild().length) reveal(step2);
-    else { [step2, step3, calStep, calArea].forEach(hide); timeChips.forEach((c) => c.setAttribute('aria-pressed', 'false')); }
+    next1.disabled = !picked(buildChips).length;
   }));
-
+  next1.addEventListener('click', () => answer(1, picked(buildChips).join(', ')));
   timeChips.forEach((chip) => chip.addEventListener('click', () => {
-    const was = chip.getAttribute('aria-pressed') === 'true';
-    timeChips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
-    chip.setAttribute('aria-pressed', String(!was));
-    if (selectedTimeline()) { reveal(step3); reveal(calStep); }
-    else { [step3, calStep, calArea].forEach(hide); }
+    timeChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+    answer(2, chip.dataset.value!);
+  }));
+  document.querySelectorAll<HTMLButtonElement>('[data-change]').forEach((said) => said.addEventListener('click', () => {
+    const n = Number(said.dataset.change);
+    for (let i = n; i <= 3; i++) {
+      const turn = $(`#step-${i}`);
+      turn.querySelector<HTMLElement>('.said')!.hidden = true;
+      turn.querySelector<HTMLElement>('.answer')!.hidden = false;
+      if (i > n) turn.hidden = true;
+    }
+    calArea.hidden = true;
+    progress(n - 1);
   }));
 
-  document.querySelector<HTMLButtonElement>('#show-calendar')?.addEventListener('click', () => {
-    const build = selectedBuild();
+  $('#show-calendar').addEventListener('click', () => {
+    const build = picked(buildChips);
     if (!build.length) return;
-    const tl = selectedTimeline();
+    const tl = picked(timeChips)[0] || '';
     const details = textarea.value.trim();
     const notes = `Needs: ${build.join(', ')}.${tl ? ` Timeline: ${tl}.` : ''}${details ? ` Details: ${details}` : ''}`;
-    document.querySelector<HTMLElement>('#summary-text')!.textContent = notes;
+    answer(3, details || 'Nothing else');
+    $('#summary-text').textContent = notes;
     reveal(calArea);
     calArea.scrollIntoView({ behavior: reducedMotion() ? 'instant' : 'smooth', block: 'start' });
-    if (window.Cal) return;
+    $('#cal-embed').innerHTML = '';
+    if (!window.Cal)
     (function (C: Window, A: string, L: string) {
       const queue = (api: any, args: IArguments) => api.q.push(args);
       C.Cal = C.Cal || function () {
@@ -103,7 +139,7 @@ const timelines = ['As soon as possible', 'In the next few months', 'Just explor
       };
     })(window, 'https://app.cal.com/embed/embed.js', 'init');
     const cal = window.Cal;
-    cal('init', '20min', { origin: 'https://app.cal.com' });
+    if (!cal.ns?.['20min']) cal('init', '20min', { origin: 'https://app.cal.com' });
     cal.ns['20min']('inline', { elementOrSelector: '#cal-embed', calLink: 'ahmad-farooq-tuwcnw/20min', config: { layout: 'month_view', theme: 'light', notes, metadata: { services: build.join(', ') } } });
     cal.ns['20min']('ui', { theme: 'light', styles: { branding: { brandColor: '#1d1d1f' } }, layout: 'month_view' });
   });
@@ -122,6 +158,14 @@ const timelines = ['As soon as possible', 'In the next few months', 'Just explor
   .chip[aria-pressed="true"] { border-color: #1d1d1f; background: #1d1d1f; color: #fbfbfd; transform: scale(1.02); }
   textarea { width: 100%; min-height: 8rem; padding: 1rem; border: 1px solid #e8e8ed; border-radius: 16px; background: #fbfbfd; color: #1d1d1f; font: inherit; resize: vertical; }
   textarea:focus-visible { outline: 2px solid #1d1d1f; outline-offset: 2px; }
+  .progress { height: 6px; margin: 0 0 2.5rem; border-radius: 99px; background: #e8e8ed; overflow: hidden; }
+  .progress i { display: block; height: 100%; width: 0; background: #1d1d1f; border-radius: 99px; transition: width .4s ease; }
+  .turn:focus { outline: none; }
+  .turn { display: flex; flex-direction: column; gap: 1rem; margin: 0 0 1.75rem; }
+  .ask { align-self: flex-start; max-width: 85%; margin: 0; padding: .85rem 1.15rem; border: 1px solid #e8e8ed; border-radius: 20px 20px 20px 6px; background: #fff; font-size: 1.05rem; font-weight: 600; }
+  .said { align-self: flex-end; max-width: 85%; padding: .85rem 1.15rem; border: 0; border-radius: 20px 20px 6px 20px; background: #1d1d1f; color: #fbfbfd; font: inherit; text-align: left; cursor: pointer; overflow-wrap: anywhere; }
+  .next { margin-top: 1rem; min-height: 44px; padding: .625rem 1.6rem; border: 0; border-radius: 999px; background: #1d1d1f; color: #fbfbfd; font: inherit; font-weight: 600; cursor: pointer; }
+  .next:disabled { opacity: .35; cursor: default; }
   .calendar-area { margin-top: 3rem; }
   .summary { padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; border: 1px solid #e8e8ed; border-radius: 16px; background: #fff; color: #6e6e73; line-height: 1.6; }
   .summary .summary-label { margin-bottom: .5rem; color: #1d1d1f; font-weight: 600; }

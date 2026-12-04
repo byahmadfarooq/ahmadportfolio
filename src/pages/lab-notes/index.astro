@@ -2,8 +2,8 @@
 export const prerender = true;
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmailSignup from '../../components/EmailSignup.astro';
-const modules = import.meta.glob('../../content/lab-notes/*.md', { eager: true });
-const posts = Object.entries(modules).map(([path, mod]: [string, any]) => ({ slug: path.split('/').pop()?.replace('.md', ''), ...mod.frontmatter })).sort((a: any, b: any) => new Date(b.date).valueOf() - new Date(a.date).valueOf());
+import { publishedNotes, longDate } from '../../data/notes';
+const posts = await publishedNotes();
 ---
 
 <BaseLayout title="Lab Notes | Ahmad Farooq" description="What Ahmad Farooq is building, learning, and thinking about.">
@@ -11,7 +11,7 @@ const posts = Object.entries(modules).map(([path, mod]: [string, any]) => ({ slu
     <p class="eyebrow">Writing</p><h1 class="display">Lab Notes</h1><p>What I'm building, learning, and thinking about.</p><EmailSignup />
   </section>
   <section class="site-shell notes-list">
-    {posts.length ? posts.map((post: any) => <article><time datetime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time><h2><a href={`/lab-notes/${post.slug}`}>{post.title}</a></h2><p>{post.excerpt}</p></article>) : <p class="empty">Nothing here yet. Check back soon.</p>}
+    {posts.length ? posts.map((post) => <article><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time><h2><a href={`/lab-notes/${post.id}`}>{post.data.title}</a></h2><p>{post.data.excerpt}</p></article>) : <p class="empty">Nothing here yet. Check back soon.</p>}
   </section>
 </BaseLayout>
 <style>
