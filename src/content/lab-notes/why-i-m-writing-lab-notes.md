@@ -4,13 +4,17 @@ date: 2026-12-05
 excerpt: >-
   I’m Ahmad, a self-taught builder in Lahore. This is where I’ll write about the
   websites, tools, and workflows I build, including the decisions behind them.
+cover: /uploads/why-im-writing-lab-notes.svg
+coverAlt: >-
+  The desk post reached 23,467 impressions after about six hours. Earlier project
+  posts each had fewer than 100 after one or more days.
 draft: false
 ---
 Last week I posted about Kai, an outreach tool I built, and Blackbox, a landing page checker. I explained the work. Then I posted a photo of my desk and wrote a few lines about myself.
 
 I’m Ahmad. I’m 20, self-taught, and based in Lahore. I build websites, dashboards, and the workflows behind them.
 
-The desk post showed 23,467 impressions after roughly six hours. My other recent posts each showed fewer than 100 when I checked. They had different amounts of time to gather views, so I won’t treat this as a formula. What stayed with me was the conversation. People spoke to me about my work and where I was coming from.
+The desk post showed 23,467 impressions after roughly six hours. My earlier project posts each had fewer than 100 after one or more days. The shorter window makes the difference hard to ignore. I don’t know how much came from the photo, the introduction, or the way I wrote it. But the response tells me people wanted more context about the person doing the work. People spoke to me about my work and where I was coming from.
 
 Most of my earlier writing started with an idea. I would work through it, turn it into an essay, and publish it. I care about those essays, but they often leave out the experience behind the question. The same thing happened with my project posts. I showed a screen or a result without enough of the decisions behind it.
 
