@@ -7,7 +7,7 @@ export default defineConfig({
   site: 'https://ahmadfarooq.vercel.app',
   output: 'server',
   build: { inlineStylesheets: 'always' },
-  adapter: vercel(),
+  adapter: vercel({ webAnalytics: { enabled: true } }),
   vite: { plugins: [tailwindcss()] },
   integrations: [sitemap()],
 });
