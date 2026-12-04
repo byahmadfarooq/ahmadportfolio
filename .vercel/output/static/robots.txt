@@ -19,4 +19,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://ahmadfarooq.vercel.app/sitemap.xml
+Sitemap: https://ahmadfarooq.vercel.app/sitemap-index.xml
