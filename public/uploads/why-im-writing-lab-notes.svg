@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">The gap I noticed</title>
+<desc id="desc">The desk post reached 23,467 impressions after about six hours. Earlier project posts each had fewer than 100 after one or more days.</desc>
+<defs><pattern id="dots" width="28" height="28" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#D8DBE2"/></pattern></defs>
+<rect width="1200" height="630" rx="28" fill="#F8F9FB"/><rect width="1200" height="630" rx="28" fill="url(#dots)"/>
+<text x="68" y="76" fill="#444A56" font-family="Manrope, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="3">LAB NOTES / 01</text>
+<text x="68" y="155" fill="#1D1D1F" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-3">The gap I noticed</text>
+<rect x="68" y="203" width="638" height="325" rx="18" fill="#74A9F2"/>
+<text x="105" y="258" fill="#102239" font-family="Manrope, Arial, sans-serif" font-size="23" font-weight="700">My desk post</text>
+<text x="100" y="405" fill="#102239" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="121" font-weight="700" letter-spacing="-8">23,467</text>
+<text x="105" y="479" fill="#102239" font-family="Manrope, Arial, sans-serif" font-size="24">impressions in about 6 hours</text>
+<rect x="727" y="203" width="405" height="325" rx="18" fill="#F4C66D"/>
+<text x="764" y="258" fill="#2C2418" font-family="Manrope, Arial, sans-serif" font-size="23" font-weight="700">Earlier project posts</text>
+<text x="757" y="405" fill="#2C2418" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="102" font-weight="700" letter-spacing="-6">&lt;100</text>
+<text x="764" y="479" fill="#2C2418" font-family="Manrope, Arial, sans-serif" font-size="23">each after 1+ days</text>
+<text x="68" y="582" fill="#555A64" font-family="Manrope, Arial, sans-serif" font-size="18">LinkedIn impressions at the time I checked, December 2026</text>
+</svg>
