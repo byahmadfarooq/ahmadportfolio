@@ -26,6 +26,8 @@ const labNotes = defineCollection({
     excerpt: z.string(),
     // The editor may save an empty tags field as nothing.
     tags: z.array(z.string()).nullish().transform((t) => t ?? []),
+    cover: z.string().nullish(),
+    coverAlt: z.string().nullish(),
     draft: z.boolean().default(false),
   }),
 });
