@@ -43,4 +43,4 @@ content:
     type: file
     path: src/data/newsletter.json
     fields:
-      - { name: kitFormId, label: Kit form number (empty hides the box), type: string }
+      - { name: kitFormId, label: Kit form ID (empty hides the box), type: string }

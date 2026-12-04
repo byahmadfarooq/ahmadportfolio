@@ -8,3 +8,6 @@ dist/
 .env.*
 !.env.example
 _shots/
+
+# Vercel builds from source on each commit, including Pages CMS edits.
+.vercel/
