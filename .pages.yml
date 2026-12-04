@@ -2,6 +2,7 @@
 media:
   input: public/uploads
   output: /uploads
+  rename: safe
 
 content:
   - name: lab-notes
@@ -16,8 +17,15 @@ content:
       - { name: date, label: Date, type: date, required: true }
       - { name: excerpt, label: Summary shown in Google and in the list, type: text, required: true }
       - { name: tags, label: Tags, type: string, list: true }
+      - { name: cover, label: Top graphic or image, type: image, description: 'Upload or select an image to show below the title.' }
+      - { name: coverAlt, label: Top image description, type: string, description: 'Describe the image for readers using a screen reader.' }
       - { name: draft, label: Draft (keeps it off the site), type: boolean }
-      - { name: body, label: Post, type: rich-text }
+      - name: body
+        label: Post
+        type: rich-text
+        description: 'Place the cursor anywhere, type / and choose Image, or paste or drop an image. Use Source for Markdown image links.'
+        options:
+          rename: safe
 
   - name: projects
     label: Case studies
