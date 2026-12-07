@@ -23,6 +23,7 @@ const labNotes = defineCollection({
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    number: z.number(),
     excerpt: z.string(),
     // The editor may save an empty tags field as nothing.
     tags: z.array(z.string()).nullish().transform((t) => t ?? []),
