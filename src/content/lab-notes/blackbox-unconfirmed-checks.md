@@ -8,8 +8,8 @@ tags:
   - Blackbox
   - landing page audit
   - product design
-cover: /work/blackbox/share-card.webp
-coverAlt: Blackbox sample report card with a score, area breakdown, and first fix
+cover: /uploads/lab-note-blackbox-unknown.svg
+coverAlt: Graphic showing checked, unconfirmed, and partial landing page results
 draft: false
 ---
 A landing page checker reads what the page gives it. Sometimes that is enough to verify a condition. Sometimes a script blocks access, a detail lives outside the page code, or the check has too little evidence.
