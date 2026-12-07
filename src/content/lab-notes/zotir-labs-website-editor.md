@@ -8,8 +8,8 @@ tags:
   - Zotir Labs
   - website CMS
   - web design
-cover: /work/zotir/hero-light.webp
-coverAlt: Zotir Labs website hero with its main offer and booking action
+cover: /uploads/lab-note-zotir-editor.svg
+coverAlt: Graphic comparing a site change request with an owner editing and publishing content
 draft: false
 ---
 A website becomes less useful when its owner needs a developer for every small change. A new headline, a new image, or a new post can sit in a message thread while the published page grows stale.
