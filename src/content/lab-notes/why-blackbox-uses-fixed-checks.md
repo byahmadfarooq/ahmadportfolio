@@ -1,6 +1,7 @@
 ---
 title: Why I kept AI out of Blackbox's score
 date: 2026-12-07
+number: 4
 excerpt: >-
   Blackbox uses 29 fixed checks across five areas. The score repeats for the same page, and uncertain checks do not count as failures.
 tags:
