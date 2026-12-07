@@ -13,7 +13,7 @@ coverAlt: >-
   Graphic showing 300 cold emails, two calls, three prototypes, and zero paying clients.
 draft: false
 ---
-over three weeks, i sent around 300 cold emails. i had built kai to help me manage outreach, track replies, and keep follow-ups in one place. sending was no longer the part slowing me down.
+over three weeks, i sent around 300 cold emails. i had built [kai](/work/kai) to help me manage outreach, track replies, and keep follow-ups in one place. sending was no longer the part slowing me down.
 
 the result was two booked calls, three prototypes, and no paying client.
 
@@ -27,6 +27,8 @@ kai helped me organize the work. it did not decide whether a business was a good
 
 there is another limit to these results. a lack of replies does not tell me, on its own, whether the message was poor, the lead was wrong, or the email reached the inbox. i have seen inbox placement problems in a separate, smaller test. i need to check delivery before treating silence as a verdict on the offer.
 
+## how i will check the next lead list
+
 my next test starts before i write an email. for each lead, i want to confirm four things:
 
 1. this is a real, active business.
@@ -37,3 +39,5 @@ my next test starts before i write an email. for each lead, i want to confirm fo
 then i will send a smaller batch, check delivery, and record what people do. i will keep the offer and message consistent within each group so the results tell me more.
 
 i still have no paying client from this run. i don't want to turn two calls into a success story or 300 emails into a badge of effort. the useful result is a clearer next test: pick better leads, check whether the emails arrive, and learn from the replies.
+
+I also wrote about [the approval step in Kai](/lab-notes/why-kai-waits-for-my-approval) and [how its follow-up reminders work](/lab-notes/kai-follow-up-reminders).
