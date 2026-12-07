@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">300 cold emails. Zero paying clients.</title>
+<desc id="desc">A dark blue Lab Notes cover showing 300 emails, two calls, three prototypes, and zero paying clients. The lesson focuses on lead selection.</desc>
+<rect width="1200" height="630" fill="#102239"/>
+<rect x="38" y="38" width="1124" height="554" rx="26" fill="#152d49" stroke="#537a9b" stroke-width="2"/>
+<circle cx="1075" cy="120" r="145" fill="#74A9F2" opacity=".08"/>
+<circle cx="988" cy="514" r="202" fill="#F4C66D" opacity=".06"/>
+<text x="86" y="108" fill="#74A9F2" font-family="Arial,Helvetica,sans-serif" font-size="23" font-weight="700" letter-spacing="4">AHMAD FAROOQ  /  LAB NOTE 02</text>
+<text x="80" y="305" fill="#F4C66D" font-family="Arial,Helvetica,sans-serif" font-size="190" font-weight="800" letter-spacing="-13">300</text>
+<text x="86" y="390" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="64" font-weight="700" letter-spacing="-3">cold emails.</text>
+<line x1="86" y1="430" x2="1114" y2="430" stroke="#537a9b" stroke-width="2"/>
+<text x="86" y="492" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700">2 calls</text>
+<text x="260" y="492" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700">3 prototypes</text>
+<text x="530" y="492" fill="#F4C66D" font-family="Arial,Helvetica,sans-serif" font-size="31" font-weight="700">0 paying clients</text>
+<text x="86" y="553" fill="#B5CEE3" font-family="Arial,Helvetica,sans-serif" font-size="23">Picking the leads was the hard part.</text>
+</svg>
