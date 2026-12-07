@@ -1,6 +1,7 @@
 ---
 title: I removed the revenue leak calculator from Kaivex
 date: 2026-12-07
+number: 5
 excerpt: >-
   The first calculator produced a large, alarming estimate. I replaced it with a profit simulator built around a store owner's own numbers.
 tags:
