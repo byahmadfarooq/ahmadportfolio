@@ -1,6 +1,7 @@
 ---
 title: I sent 300 cold emails. Picking the leads was the hard part.
 date: 2026-12-07
+number: 2
 excerpt: >-
   I sent around 300 cold emails over three weeks. Two calls, three prototypes,
   and no paying client. The next test starts with a better list.
