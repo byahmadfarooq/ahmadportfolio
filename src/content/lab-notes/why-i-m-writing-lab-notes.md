@@ -1,6 +1,7 @@
 ---
 title: Why I’m writing Lab Notes
 date: 2026-12-05
+number: 1
 excerpt: >-
   I’m Ahmad, a self-taught builder in Lahore. This is where I’ll write about the
   websites, tools, and workflows I build, including the decisions behind them.
