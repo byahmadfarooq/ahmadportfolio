@@ -21,10 +21,10 @@ Most of my earlier writing started with an idea. I would work through it, turn i
 
 I want this page to fill in those details.
 
-I built Kai to manage leads, email drafts, approvals, and follow-ups for my own outreach. I still use it, find problems, and change how it works. I built Blackbox to inspect landing pages with a set of fixed checks and explain where a visitor might get stuck. Both projects started with a problem I faced. Both are still changing.
+I built [Kai](/work/kai) to manage leads, email drafts, approvals, and follow-ups for my own outreach. I still use it, find problems, and change how it works. I built [Blackbox](/work/blackbox) to inspect landing pages with a set of fixed checks and explain where a visitor might get stuck. Both projects started with a problem I faced. Both are still changing.
 
 Here I’ll write about the decisions behind my work. I’ll show a feature as I build it, explain a choice I changed my mind about, or describe a mistake I found after using something for real. Some notes will cover one small detail. Others will follow a project for longer. I’ll also write about learning to do this work while building a business.
 
 I don’t have a fixed schedule for Lab Notes. I want each post to give you something specific, whether it’s a useful process, a working example, or an honest account of a problem I haven’t solved.
 
-The photo introduced me at my desk. This page will show you the work I do there.
+The photo introduced me at my desk. This page will show you the work I do there. Start with [the Lab Notes archive](/lab-notes) or [my selected work](/work).
