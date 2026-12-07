@@ -9,7 +9,7 @@ tags:
   - case studies
   - product proof
 cover: /uploads/lab-note-honest-portfolio-proof.svg
-coverAlt: Lab Note graphic reading Sample data. Real decisions.
+coverAlt: Graphic showing sample data in Kai, a sample site in Blackbox, and concept designs in Zotir
 draft: false
 ---
 A product screenshot needs enough detail for someone to understand the flow. An empty dashboard proves little. A screen full of names and numbers looks more useful, but it can also look like a real client result.
