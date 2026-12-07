@@ -52,7 +52,7 @@ const titles: Record<number,string> = {
   </div>}
   {number === 8 && <div class="concept-list">
     <div class="concept-count"><strong>05</strong><span>labelled concepts</span></div>
-    <div class="concept-lines"><div><span>01</span> Dental <em>CONCEPT</em></div><div><span>02</span> Property <em>CONCEPT</em></div><div><span>03</span> Advisory <em>CONCEPT</em></div><div><span>+2</span> Two further concepts <em>CONCEPT</em></div></div>
+    <div class="concept-lines"><div><span>01</span> Dental <em>CONCEPT</em></div><div><span>02</span> Property <em>CONCEPT</em></div><div><span>03</span> Advisory <em>CONCEPT</em></div><div><span>+2</span> Other concepts <em>CONCEPT</em></div></div>
   </div>}
   {number === 9 && <div class="browser-window">
     <div class="browser-bar"><span>● ● ●</span><div>otterly / first test</div></div>
@@ -105,5 +105,9 @@ const titles: Record<number,string> = {
     .editor-content { grid-template-columns:1fr 1fr; }.editor-fields,.editor-preview { padding:.7rem; }.window-bar { font-size:.55rem; }.editor-fields label div { font-size:.65rem; }.editor-preview strong { font-size:1.5rem; }
     .concept-list { gap:.75rem; }.concept-count strong { font-size:4.5rem; }.concept-count span { font-size:.65rem; }.concept-lines>div { font-size:.75rem; gap:.4rem; }.concept-lines em { font-size:.45rem; }
     .browser-body { padding:.8rem 1rem; }.browser-body strong { font-size:1.7rem; }.proof-sheet b { font-size:.85rem; }
+    .proof-header { display:none !important; }
+    .proof-sheet>div:not(.proof-header) { grid-template-columns:.7fr 1.3fr; gap:.25rem .5rem; padding:.55rem .45rem; font-size:.78rem; }
+    .proof-sheet>div:not(.proof-header)>span:last-child { grid-column:2; font-size:.7rem; }
+    .proof-sheet>div:not(.proof-header)>span:last-child::before { content:'Not claimed: '; font-weight:800; }
   }
 </style>
