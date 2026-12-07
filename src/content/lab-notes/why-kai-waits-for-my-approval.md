@@ -1,6 +1,7 @@
 ---
 title: Why Kai waits for my approval before sending
 date: 2026-12-07
+number: 3
 excerpt: >-
   Kai finds leads and drafts outreach, but every email stops for a human decision. The extra step matters more after a run of 300 emails with no paying client.
 tags:
