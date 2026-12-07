@@ -21,7 +21,7 @@ const palette = [
   <section class="site-shell notes-list" aria-label="Lab Notes posts">
     {posts.length ? posts.map((post, index) => {
       const tone = palette[index % palette.length];
-      const number = String(index + 1).padStart(2, '0');
+      const number = String(post.data.number).padStart(2, '0');
       return (
         <article class="note-row" style={'--card-bg:' + tone.bg + ';--card-fg:' + tone.fg}>
           <a class="note-link" href={'/lab-notes/' + post.id}>
