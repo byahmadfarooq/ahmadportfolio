@@ -9,7 +9,7 @@ tags:
   - agency portfolio
   - case studies
 cover: /uploads/lab-note-zotir-concepts.svg
-coverAlt: Graphic showing three of five labelled concept industries: dental, property, and advisory
+coverAlt: "Graphic showing three of five labelled concept industries: dental, property, and advisory"
 draft: false
 ---
 When Zotir Labs needed a site, it also needed a work section. The agency was new. I did not have public client case studies to put there.
