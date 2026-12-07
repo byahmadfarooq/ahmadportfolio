@@ -1,0 +1,109 @@
+---
+interface Props { number: number }
+const { number } = Astro.props;
+const titles: Record<number,string> = {
+  2: 'The list before the send',
+  3: 'Where Kai stops',
+  4: 'A score with fixed rules',
+  5: 'The follow-up needs a date',
+  6: 'Unknown is not failed',
+  7: 'The owner edits the site',
+  8: 'Concepts, labelled clearly',
+  9: 'Start with a browser link',
+  10: 'Examples are not results',
+};
+---
+<figure class={'graphic graphic-' + number} role="img" aria-label={titles[number]}>
+  <div class="graphic-top">
+    <span class="graphic-kicker">LAB NOTES / {String(number).padStart(2, '0')}</span>
+    <h2>{titles[number]}</h2>
+  </div>
+  {number === 2 && <div class="ledger">
+    <div class="ledger-lead"><span>OUTREACH / THREE WEEKS</span><strong>300</strong><small>cold emails sent</small></div>
+    <div class="ledger-rows">
+      <div><span>Calls</span><b>02</b></div>
+      <div><span>Prototypes</span><b>03</b></div>
+      <div class="ledger-last"><span>Paying clients</span><b>00</b></div>
+    </div>
+  </div>}
+  {number === 3 && <div class="approval-flow">
+    <div class="flow-start"><span>01 / KAI</span><strong>Find leads<br />and draft</strong><small>Messages enter the review queue</small></div>
+    <div class="flow-connector" aria-hidden="true"><span>→</span></div>
+    <div class="flow-gate"><span>02 / HUMAN DECISION</span><strong>Review<br />before send</strong><small>Edit, approve, or hold</small></div>
+    <div class="flow-note">An edit returns an approved draft to review.</div>
+  </div>}
+  {number === 4 && <div class="score-sheet">
+    <div class="score-ring"><div><strong>29</strong><span>fixed checks</span></div></div>
+    <div class="score-copy"><span>FIVE AREAS</span><p>Each check has a rule.<br />The same page gets the same result.</p><div class="score-rule"><i></i> Unknown checks stay outside the score.</div></div>
+  </div>}
+  {number === 5 && <div class="follow-sheet">
+    <div class="follow-date"><span>NEXT ACTION</span><strong>Thu <em>10</em></strong><small>Follow up with the prospect</small></div>
+    <div class="follow-side"><div><span>STATUS</span><b>Interested</b></div><div><span>OWNER</span><b>Me</b></div><div><span>WHEN</span><b>On the morning list</b></div></div>
+  </div>}
+  {number === 6 && <div class="audit-table">
+    <div class="audit-head"><span>CHECK</span><span>REPORT STATUS</span></div>
+    <div><span><i class="dot green"></i> Evidence found</span><strong>Checked</strong></div>
+    <div><span><i class="dot amber"></i> Evidence missing</span><strong>Not confirmed</strong></div>
+    <div><span><i class="dot gray"></i> Page partly accessible</span><strong>Limited report</strong></div>
+  </div>}
+  {number === 7 && <div class="editor-window">
+    <div class="window-bar"><span class="window-dots">● ● ●</span><span>zotirlabs.com / editor</span><span>PREVIEW</span></div>
+    <div class="editor-content"><div class="editor-fields"><span>PAGE CONTENT</span><label>Headline<div>Your next headline</div></label><label>Image<div>Choose an image</div></label><label>Posts<div>Update a post</div></label></div><div class="editor-preview"><span>LIVE PREVIEW</span><strong>Your next<br />headline</strong><div class="preview-image"></div></div></div>
+  </div>}
+  {number === 8 && <div class="concept-list">
+    <div class="concept-count"><strong>05</strong><span>labelled concepts</span></div>
+    <div class="concept-lines"><div><span>01</span> Dental <em>CONCEPT</em></div><div><span>02</span> Property <em>CONCEPT</em></div><div><span>03</span> Advisory <em>CONCEPT</em></div><div><span>04</span> More directions <em>CONCEPT</em></div><div><span>05</span> More directions <em>CONCEPT</em></div></div>
+  </div>}
+  {number === 9 && <div class="browser-window">
+    <div class="browser-bar"><span>● ● ●</span><div>otterly / first test</div></div>
+    <div class="browser-body"><span>ONE TASK AT A TIME</span><strong>What do you need<br />to start?</strong><div class="task-line"><i></i> Write the first small step</div><div class="task-button">Start here <span>→</span></div></div>
+    <div class="browser-caption">A browser link removes the install step from the first test.</div>
+  </div>}
+  {number === 10 && <div class="proof-sheet">
+    <div class="proof-header"><span>WHAT THE EXAMPLE SHOWS</span><span>WHAT IT DOES NOT CLAIM</span></div>
+    <div><b>Kai</b><span>Sample prospects</span><span>Client results</span></div>
+    <div><b>Blackbox</b><span>Sample website</span><span>Measured lift</span></div>
+    <div><b>Zotir</b><span>Concept sites</span><span>Client work</span></div>
+  </div>}
+  <figcaption>{number === 2 ? 'Two calls. Three prototypes. No paying client from the run.' : number === 3 ? 'Every message waits for a person before it leaves.' : number === 4 ? 'A repeatable score needs clear rules.' : number === 5 ? 'A status needs an action and a date.' : number === 6 ? 'Missing evidence does not equal a failed check.' : number === 7 ? 'Headlines, images, and posts stay editable.' : number === 8 ? 'Five concepts in total. No client outcome is implied.' : number === 9 ? 'A planned test, not a measured result.' : 'Working examples show a flow. Results need evidence.'}</figcaption>
+</figure>
+<style>
+  .graphic { --ink:#182029; --line:#cbd5d9; margin:0 0 2.5rem; padding:clamp(1.4rem,4vw,3.1rem); aspect-ratio:1200/630; min-height:360px; display:flex; flex-direction:column; color:var(--ink); background:#f6f7f8; border:1px solid #e4e8ea; border-radius:15px; overflow:hidden; font-family:'Manrope',system-ui,sans-serif; }
+  .graphic-2 { background:#f5f8fd; --line:#b7c9df; } .graphic-3 { background:#f7f7f3; --line:#c7cdbd; } .graphic-4 { background:#f4f8f7; --line:#aacdc2; }
+  .graphic-5 { background:#fbf7f0; --line:#e1c8a1; } .graphic-6 { background:#f8f6f2; --line:#d8cfc0; } .graphic-7 { background:#f5f7fc; --line:#bfc9de; }
+  .graphic-8 { background:#faf7f3; --line:#d7c5b4; } .graphic-9 { background:#f3f8f5; --line:#b9d6c7; } .graphic-10 { background:#f7f6fa; --line:#cbc4d9; }
+  .graphic-top { flex:none; } .graphic-kicker { font-size:clamp(.62rem,1.1vw,.8rem); font-weight:800; letter-spacing:.16em; }
+  .graphic h2 { margin:.35em 0 .65em; font-family:'Bricolage Grotesque',system-ui,sans-serif; font-size:clamp(1.75rem,4.1vw,3.15rem); font-weight:750; letter-spacing:-.045em; line-height:1.05; }
+  .graphic figcaption { margin-top:auto; padding-top:1rem; font-size:clamp(.62rem,1vw,.76rem); color:#59636b; }
+  .ledger { display:grid; grid-template-columns:1fr 1fr; flex:1; border-top:2px solid var(--ink); border-bottom:2px solid var(--ink); }
+  .ledger-lead { padding:1.3rem 1rem 1rem 0; display:flex; flex-direction:column; justify-content:space-between; }
+  .ledger-lead span,.flow-start span,.flow-gate span,.score-copy>span,.follow-date>span,.follow-side span,.audit-head,.editor-fields>span,.editor-preview>span,.browser-body>span,.proof-header { font-size:clamp(.6rem,1.05vw,.78rem); font-weight:800; letter-spacing:.11em; }
+  .ledger-lead strong { font-family:'Bricolage Grotesque'; font-size:clamp(4.2rem,12vw,9rem); letter-spacing:-.09em; line-height:.8; }
+  .ledger-lead small { font-size:clamp(.7rem,1.5vw,1.05rem); }
+  .ledger-rows { border-left:1px solid var(--ink); } .ledger-rows>div { display:flex; justify-content:space-between; align-items:center; gap:1rem; height:33.33%; padding:0 1.2rem; border-bottom:1px solid var(--line); font-size:clamp(.75rem,1.4vw,1.05rem); }
+  .ledger-rows>div:last-child { border:0; background:#d8e9ff; }.ledger-rows b { font-family:'Bricolage Grotesque'; font-size:clamp(2rem,4vw,3.5rem); }
+  .approval-flow { display:grid; grid-template-columns:1fr 4rem 1fr; flex:1; align-items:stretch; position:relative; }
+  .flow-start,.flow-gate { padding:1.5rem; display:flex; flex-direction:column; background:#e3e8dd; border-radius:12px; }
+  .flow-gate { background:#253c33; color:#fff; }.flow-start strong,.flow-gate strong { margin:auto 0; font-family:'Bricolage Grotesque'; font-size:clamp(1.8rem,4.4vw,3.7rem); line-height:1.05; letter-spacing:-.05em; }
+  .flow-start small,.flow-gate small { font-size:clamp(.7rem,1.3vw,.9rem); }.flow-connector { display:grid; place-items:center; font-size:2.3rem; }.flow-note { position:absolute; bottom:-1.4rem; right:0; font-size:.73rem; }
+  .score-sheet { flex:1; display:flex; gap:6%; align-items:center; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
+  .score-ring { width:clamp(180px,26vw,310px); aspect-ratio:1; border:clamp(16px,3vw,32px) solid #4b9c83; border-right-color:#d6e9e2; border-radius:50%; display:grid; place-items:center; flex:none; transform:rotate(-25deg); }.score-ring>div { transform:rotate(25deg); text-align:center; }.score-ring strong { display:block; font-family:'Bricolage Grotesque'; font-size:clamp(4rem,9vw,7.5rem); line-height:.8; letter-spacing:-.08em; }.score-ring span { font-size:.9rem; font-weight:700; }
+  .score-copy { flex:1; }.score-copy p { font-family:'Bricolage Grotesque'; font-size:clamp(1.4rem,3vw,2.4rem); line-height:1.18; letter-spacing:-.03em; }.score-rule { padding-top:1rem; border-top:1px solid var(--line); font-size:clamp(.7rem,1.3vw,.95rem); }.score-rule i { display:inline-block; width:.7rem; height:.7rem; background:#e4bd6b; border-radius:50%; margin-right:.35rem; }
+  .follow-sheet { display:grid; grid-template-columns:1.25fr 1fr; gap:1rem; flex:1; }.follow-date { background:#efc66f; border-radius:12px; padding:1.5rem; display:flex; flex-direction:column; justify-content:space-between; }.follow-date strong { font-family:'Bricolage Grotesque'; font-size:clamp(2.8rem,8vw,6rem); line-height:1; }.follow-date em { font-style:normal; font-size:1.5em; letter-spacing:-.08em; }.follow-date small { font-size:.9rem; }.follow-side { border-top:2px solid var(--ink); }.follow-side>div { height:33.33%; display:flex; flex-direction:column; justify-content:center; gap:.3rem; border-bottom:1px solid var(--line); }.follow-side b { font-family:'Bricolage Grotesque'; font-size:clamp(1.1rem,2.3vw,1.8rem); }
+  .audit-table,.proof-sheet { flex:1; border-top:2px solid var(--ink); }.audit-table>div { display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:1rem; border-bottom:1px solid var(--line); padding:.55rem 1rem; font-size:clamp(.8rem,1.55vw,1.2rem); }.audit-table .audit-head { background:#ece7df; min-height:2.5rem; }.audit-table strong { font-family:'Bricolage Grotesque'; font-size:clamp(1rem,2.3vw,1.7rem); }.dot { display:inline-block; width:.8rem; height:.8rem; border-radius:50%; margin-right:.5rem; }.green { background:#4d9479; }.amber { background:#d6a63b; }.gray { background:#7c8490; }
+  .editor-window,.browser-window { flex:1; border:1px solid var(--ink); border-radius:12px; overflow:hidden; background:white; }.window-bar,.browser-bar { display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:1px solid var(--line); padding:.65rem 1rem; font-size:.7rem; font-weight:700; }.window-dots,.browser-bar>span { color:#b57966; letter-spacing:.25em; }.editor-content { display:grid; grid-template-columns:.85fr 1.15fr; height:calc(100% - 2.4rem); }.editor-fields { display:flex; flex-direction:column; gap:.4rem; padding:1.1rem; border-right:1px solid var(--line); }.editor-fields label { font-size:.72rem; color:#56606d; }.editor-fields label div { padding:.42rem .6rem; border:1px solid var(--line); border-radius:5px; color:var(--ink); font-size:clamp(.72rem,1.3vw,.95rem); }.editor-preview { padding:1.1rem 1.5rem; }.editor-preview strong { display:block; margin:.5rem 0; font-family:'Bricolage Grotesque'; font-size:clamp(1.7rem,4vw,3.2rem); line-height:1; letter-spacing:-.04em; }.preview-image { height:35%; background:linear-gradient(130deg,#d3e1ff 0 52%,#8dadd6 52%); border-radius:8px; }
+  .concept-list { display:grid; grid-template-columns:.7fr 1.3fr; gap:2rem; flex:1; border-top:2px solid var(--ink); }.concept-count { display:flex; flex-direction:column; justify-content:center; }.concept-count strong { font-family:'Bricolage Grotesque'; font-size:clamp(5rem,12vw,10rem); letter-spacing:-.09em; line-height:.8; color:#a25944; }.concept-count span { font-size:1rem; }.concept-lines>div { display:flex; align-items:center; gap:1rem; padding:.5rem 0; border-bottom:1px solid var(--line); font-family:'Bricolage Grotesque'; font-size:clamp(.9rem,2vw,1.45rem); font-weight:700; }.concept-lines span { font:700 .75rem Manrope; color:#9b5b49; }.concept-lines em { margin-left:auto; font:700 .6rem Manrope; font-style:normal; letter-spacing:.08em; color:#766961; }
+  .browser-window { display:flex; flex-direction:column; background:#fff; }.browser-bar { background:#e8efe9; }.browser-bar div { width:58%; border-radius:20px; padding:.2rem 1rem; background:#fff; color:#69736e; text-align:center; }.browser-body { flex:1; padding:1.2rem 2rem; }.browser-body strong { display:block; margin:.6rem 0 1rem; font-family:'Bricolage Grotesque'; font-size:clamp(1.8rem,4.5vw,3.5rem); line-height:1; letter-spacing:-.05em; }.task-line { border-bottom:1px solid var(--line); padding:.35rem 0; font-size:.83rem; }.task-line i { display:inline-block; width:1rem; height:1rem; border:1px solid #829f8c; border-radius:4px; vertical-align:middle; margin-right:.5rem; }.task-button { display:inline-flex; justify-content:space-between; width:11rem; margin-top:1rem; padding:.55rem .8rem; border-radius:5px; background:#295841; color:#fff; font-size:.85rem; }.browser-caption { border-top:1px solid var(--line); padding:.4rem 1rem; font-size:.65rem; }
+  .proof-sheet>div { display:grid; grid-template-columns:.8fr 1.2fr 1fr; align-items:center; gap:1rem; padding:.62rem 1rem; border-bottom:1px solid var(--line); font-size:clamp(.75rem,1.45vw,1.1rem); }.proof-header { background:#eae5f1; }.proof-sheet b { font-family:'Bricolage Grotesque'; font-size:clamp(1rem,2vw,1.5rem); }.proof-sheet>div>span:last-child { color:#796879; }
+  @media(max-width:600px) {
+    .graphic { aspect-ratio:auto; min-height:330px; padding:1.25rem; }.graphic h2 { font-size:1.75rem; margin-bottom:.75rem; }.graphic figcaption { font-size:.65rem; }
+    .ledger { min-height:195px; }.ledger-lead strong { font-size:5rem; }.ledger-rows>div { padding:0 .55rem; }.ledger-rows b { font-size:1.6rem; }
+    .approval-flow { grid-template-columns:1fr 1.5rem 1fr; min-height:200px; }.flow-start,.flow-gate { padding:.75rem; }.flow-start strong,.flow-gate strong { font-size:1.45rem; }.flow-connector { font-size:1.3rem; }.flow-note { bottom:-1.1rem; font-size:.55rem; }
+    .score-ring { width:135px; border-width:16px; }.score-ring strong { font-size:3.5rem; }.score-ring span { font-size:.65rem; }.score-copy p { font-size:1.05rem; }.score-rule { font-size:.64rem; }
+    .follow-sheet { min-height:190px; }.follow-date { padding:.75rem; }.follow-date strong { font-size:2rem; }.follow-date small { font-size:.65rem; }
+    .audit-table>div,.proof-sheet>div { gap:.4rem; padding:.45rem; font-size:.7rem; }.audit-table strong { font-size:.85rem; }
+    .editor-content { grid-template-columns:1fr 1fr; }.editor-fields,.editor-preview { padding:.7rem; }.window-bar { font-size:.55rem; }.editor-fields label div { font-size:.65rem; }.editor-preview strong { font-size:1.5rem; }
+    .concept-list { gap:.75rem; }.concept-count strong { font-size:4.5rem; }.concept-count span { font-size:.65rem; }.concept-lines>div { font-size:.75rem; gap:.4rem; }.concept-lines em { font-size:.45rem; }
+    .browser-body { padding:.8rem 1rem; }.browser-body strong { font-size:1.7rem; }.proof-sheet b { font-size:.85rem; }
+  }
+</style>
