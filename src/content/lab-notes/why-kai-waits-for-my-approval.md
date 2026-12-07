@@ -12,7 +12,7 @@ cover: /uploads/lab-note-kai-approval.svg
 coverAlt: Cover graphic reading The draft is fast. The approval is mine.
 draft: false
 ---
-Kai does several parts of my outreach in one place. It finds people and companies, drafts messages, brings replies into an inbox, and reminds me when a prospect needs a next step.
+[Kai](/work/kai) does several parts of my outreach in one place. It finds people and companies, drafts messages, brings replies into an inbox, and reminds me when a prospect needs a next step.
 
 The tempting design was to let the system finish the job. Find a lead, write an email, and send it. I kept the last decision for myself. Every email waits until I read and approve it. If I change the text afterward, it waits for approval again.
 
@@ -29,3 +29,5 @@ The approval step also changes how I work inside the tool. A draft is a suggesti
 None of these controls fixes a bad offer. They give me a chance to catch a poor fit before I contact someone. My next improvement is earlier in the flow: choose a smaller, better checked list and record why each lead belongs on it.
 
 I built Kai to remove repetitive work. I still want the judgment and the responsibility to stay with me.
+
+For the measured run behind this decision, read [what happened after 300 cold emails](/lab-notes/i-sent-300-cold-emails). I also explain [how Kai tracks dated follow-ups](/lab-notes/kai-follow-up-reminders).
