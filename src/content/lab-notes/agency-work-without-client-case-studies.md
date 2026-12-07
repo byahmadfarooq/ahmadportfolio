@@ -8,8 +8,8 @@ tags:
   - Zotir Labs
   - agency portfolio
   - case studies
-cover: /work/zotir/work.webp
-coverAlt: Zotir Labs work section showing five labelled concept websites
+cover: /uploads/lab-note-zotir-concepts.svg
+coverAlt: Graphic showing three of five labelled concept industries: dental, property, and advisory
 draft: false
 ---
 When Zotir Labs needed a site, it also needed a work section. The agency was new. I did not have public client case studies to put there.
