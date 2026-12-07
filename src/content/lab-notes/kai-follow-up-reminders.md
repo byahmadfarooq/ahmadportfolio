@@ -8,8 +8,8 @@ tags:
   - Kai
   - outreach workflow
   - follow-ups
-cover: /work/kai/home.webp
-coverAlt: Kai's daily dashboard showing decisions and follow-ups with sample data
+cover: /uploads/lab-note-kai-followups.svg
+coverAlt: Graphic comparing a vague status with a dated next step in Kai
 draft: false
 ---
 Finding a lead and writing the first email are visible tasks. The quiet failure comes later: a reply sits unanswered, a promised follow-up has no date, or an open conversation disappears into an inbox.
