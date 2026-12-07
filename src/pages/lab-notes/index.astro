@@ -43,12 +43,12 @@ const posts = await publishedNotes();
   .intro { max-width: 38rem; margin: 0; color: #66666b; font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.6; }
   .notes-list { max-width: 1080px; }
   .note-row { border-top: 1px solid #d8d8dc; padding-block: clamp(1.5rem, 4vw, 2.5rem); }
-  .note-link { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; color: inherit; text-decoration: none; }
+  .note-link { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; color: inherit; text-decoration: none; }
   .note-art { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-width: 0; min-height: 0; aspect-ratio: 1.55; overflow: hidden; border-radius: 16px; padding: clamp(1.3rem, 3vw, 2rem); background: var(--art-bg); color: #101d2d; transition: transform .25s ease; }
   .art-label { font-family: 'Manrope', sans-serif; font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
   .note-art strong { max-width: 15ch; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2rem, 3.8vw, 3.35rem); font-weight: 750; letter-spacing: -.055em; line-height: 1.05; overflow-wrap: anywhere; }
   .note-link:hover .note-art, .note-link:focus-visible .note-art { transform: translateY(-4px); }
-  .note-details { min-width: 0; }
+  .note-details { min-width: 0; padding-top: 1.2rem; }
   .meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 1.25rem; color: #66666b; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
   .note-details h2 { margin: 0 0 .9rem; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.65rem, 3vw, 2.4rem); letter-spacing: -.035em; line-height: 1.15; }
   .excerpt { max-width: 45ch; margin: 0; color: #55555a; line-height: 1.7; }
@@ -64,6 +64,7 @@ const posts = await publishedNotes();
     .note-art, .note-row:nth-child(even) .note-art { grid-column: 1; grid-row: 1; }
     .note-details, .note-row:nth-child(even) .note-details { grid-column: 1; grid-row: 2; }
     .note-row { padding-block: 1.5rem 2rem; }
+    .note-details { padding-top: 0; }
     .note-art { min-height: 0; aspect-ratio: 1.4; }
     .note-art strong { font-size: clamp(2rem, 8vw, 3rem); }
   }
