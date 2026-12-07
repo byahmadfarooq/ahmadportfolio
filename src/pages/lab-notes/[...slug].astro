@@ -13,11 +13,12 @@ const { title, date, excerpt, cover, coverAlt } = note.data;
 const schema = {
   '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description: excerpt, datePublished: date.toISOString(),
   author: { '@type': 'Person', name: 'Ahmad Farooq', url: 'https://ahmadfarooq.vercel.app' },
+  image: cover ? new URL(cover, Astro.site).href : undefined,
   mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
 };
 const ld = JSON.stringify(schema).replace(/</g, '\\u003c');
 ---
-<BaseLayout title={title + ' | Ahmad Farooq'} description={excerpt}>
+<BaseLayout title={title + ' | Ahmad Farooq'} description={excerpt} image={cover || '/og/default.svg'}>
   <script type="application/ld+json" is:inline set:html={ld} />
   <article class="site-shell section-pad note">
     <a class="text-link" href="/lab-notes">Back to Lab Notes</a>
@@ -51,7 +52,7 @@ const ld = JSON.stringify(schema).replace(/</g, '\\u003c');
   .prose :global(blockquote p) { margin-bottom: 0; }
   .prose :global(strong) { color: #1d1d1f; }
   .prose :global(hr) { margin: 2.5em 0; border: 0; border-top: 1px solid #d8d8dc; }
-  .prose :global(img) { display: block; max-width: 100%; height: auto; margin: 2em 0; border-radius: 16px; }
+  .prose :global(img) { display: block; max-width: 100%; max-height: 480px; width: 100%; height: auto; object-fit: contain; margin: 2em 0 .75em; border: 1px solid #e3e5e9; border-radius: 16px; background: #f8f9fb; }
   .prose :global(pre) { overflow-x: auto; margin: 2em 0; padding: 1.25em; border-radius: 12px; background: #eeeef1; font-size: .85em; }
   .prose :global(code) { overflow-wrap: anywhere; }
   .signup-wrap { margin-top: clamp(4rem, 8vw, 7rem); padding-top: 3rem; border-top: 1px solid #d8d8dc; }
