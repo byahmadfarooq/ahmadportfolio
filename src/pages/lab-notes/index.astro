@@ -4,13 +4,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmailSignup from '../../components/EmailSignup.astro';
 import { publishedNotes, longDate } from '../../data/notes';
 const posts = await publishedNotes();
-const palette = [
-  { bg: '#74A9F2', fg: '#102239' },
-  { bg: '#F4C66D', fg: '#2C2418' },
-  { bg: '#2F6D5B', fg: '#FFFFFF' },
-  { bg: '#FA8175', fg: '#2D1B1B' },
-  { bg: '#20345F', fg: '#FFFFFF' },
-];
 ---
 <BaseLayout title="Lab Notes | Ahmad Farooq" description="What Ahmad Farooq is building, learning, and thinking about.">
   <header class="site-shell notes-head">
@@ -19,15 +12,18 @@ const palette = [
     <p class="intro">What I'm building, learning, and thinking about.</p>
   </header>
   <section class="site-shell notes-list" aria-label="Lab Notes posts">
-    {posts.length ? posts.map((post, index) => {
-      const tone = palette[index % palette.length];
+    {posts.length ? posts.map((post) => {
       const number = String(post.data.number).padStart(2, '0');
       return (
-        <article class="note-row" style={'--card-bg:' + tone.bg + ';--card-fg:' + tone.fg}>
+        <article class="note-row">
           <a class="note-link" href={'/lab-notes/' + post.id}>
             <div class="note-art" aria-hidden="true">
-              <span class="art-label">Lab Notes / {number}</span>
-              <strong>{post.data.title}</strong>
+              {post.data.cover ? <img src={post.data.cover} alt="" loading="lazy" decoding="async" /> : (
+                <div class="note-art-fallback">
+                  <span class="art-label">Lab Notes / {number}</span>
+                  <strong>{post.data.title}</strong>
+                </div>
+              )}
             </div>
             <div class="note-details">
               <p class="meta"><span>Note {number}</span><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time></p>
@@ -53,7 +49,9 @@ const palette = [
   .notes-list { max-width: 1080px; }
   .note-row { border-top: 1px solid #d8d8dc; padding-block: clamp(1.5rem, 4vw, 2.5rem); }
   .note-link { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; color: inherit; text-decoration: none; }
-  .note-art { display: flex; min-width: 0; min-height: clamp(230px, 28vw, 320px); flex-direction: column; justify-content: space-between; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 16px; background: var(--card-bg); color: var(--card-fg); transition: transform .25s ease; }
+  .note-art { display: block; min-width: 0; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 16px; background: #f8f9fb; transition: transform .25s ease; }
+  .note-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .note-art-fallback { display: flex; height: 100%; flex-direction: column; justify-content: space-between; padding: 1.5rem; background: #74A9F2; color: #102239; }
   .note-link:hover .note-art, .note-link:focus-visible .note-art { transform: translateY(-4px); }
   .art-label { font-size: .75rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
   .note-art strong { max-width: 22ch; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(1.8rem, 3.2vw, 2.8rem); font-weight: 700; letter-spacing: -.045em; line-height: 1.06; }
@@ -70,7 +68,7 @@ const palette = [
   .signup-section > p { margin: 0 0 2rem; color: #66666b; line-height: 1.6; }
   @media (max-width: 700px) {
     .note-link { grid-template-columns: 1fr; gap: 1.5rem; }
-    .note-art, .note-row:nth-child(even) .note-art { grid-column: 1; grid-row: 1; min-height: 230px; }
+    .note-art, .note-row:nth-child(even) .note-art { grid-column: 1; grid-row: 1; }
     .note-details, .note-row:nth-child(even) .note-details { grid-column: 1; grid-row: 2; }
     .note-row { padding-block: 1.5rem 2rem; }
   }
