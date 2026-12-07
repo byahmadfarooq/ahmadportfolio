@@ -38,7 +38,7 @@ const titles: Record<number,string> = {
   </div>}
   {number === 5 && <div class="follow-sheet">
     <div class="follow-date"><span>NEXT ACTION</span><strong>Thu <em>10</em></strong><small>Follow up with the prospect</small></div>
-    <div class="follow-side"><div><span>STATUS</span><b>Interested</b></div><div><span>OWNER</span><b>Me</b></div><div><span>WHEN</span><b>On the morning list</b></div></div>
+    <div class="follow-side"><div><span>STATUS</span><b>Interested</b></div><div><span>OWNER</span><b>Me</b></div><div><span>WHEN</span><b>Morning list</b></div></div>
   </div>}
   {number === 6 && <div class="audit-table">
     <div class="audit-head"><span>CHECK</span><span>REPORT STATUS</span></div>
@@ -52,7 +52,7 @@ const titles: Record<number,string> = {
   </div>}
   {number === 8 && <div class="concept-list">
     <div class="concept-count"><strong>05</strong><span>labelled concepts</span></div>
-    <div class="concept-lines"><div><span>01</span> Dental <em>CONCEPT</em></div><div><span>02</span> Property <em>CONCEPT</em></div><div><span>03</span> Advisory <em>CONCEPT</em></div><div><span>04</span> More directions <em>CONCEPT</em></div><div><span>05</span> More directions <em>CONCEPT</em></div></div>
+    <div class="concept-lines"><div><span>01</span> Dental <em>CONCEPT</em></div><div><span>02</span> Property <em>CONCEPT</em></div><div><span>03</span> Advisory <em>CONCEPT</em></div><div><span>+2</span> Two further concepts <em>CONCEPT</em></div></div>
   </div>}
   {number === 9 && <div class="browser-window">
     <div class="browser-bar"><span>● ● ●</span><div>otterly / first test</div></div>
@@ -85,7 +85,7 @@ const titles: Record<number,string> = {
   .approval-flow { display:grid; grid-template-columns:1fr 4rem 1fr; flex:1; align-items:stretch; position:relative; }
   .flow-start,.flow-gate { padding:1.5rem; display:flex; flex-direction:column; background:#e3e8dd; border-radius:12px; }
   .flow-gate { background:#253c33; color:#fff; }.flow-start strong,.flow-gate strong { margin:auto 0; font-family:'Bricolage Grotesque'; font-size:clamp(1.8rem,4.4vw,3.7rem); line-height:1.05; letter-spacing:-.05em; }
-  .flow-start small,.flow-gate small { font-size:clamp(.7rem,1.3vw,.9rem); }.flow-connector { display:grid; place-items:center; font-size:2.3rem; }.flow-note { position:absolute; bottom:-1.4rem; right:0; font-size:.73rem; }
+  .flow-start small,.flow-gate small { font-size:clamp(.7rem,1.3vw,.9rem); }.flow-connector { display:grid; place-items:center; font-size:2.3rem; }.flow-note { grid-column:1 / -1; position:static; margin-top:.45rem; font-size:.73rem; text-align:right; }
   .score-sheet { flex:1; display:flex; gap:6%; align-items:center; border-top:1px solid var(--ink); border-bottom:1px solid var(--ink); }
   .score-ring { width:clamp(180px,26vw,310px); aspect-ratio:1; border:clamp(16px,3vw,32px) solid #4b9c83; border-right-color:#d6e9e2; border-radius:50%; display:grid; place-items:center; flex:none; transform:rotate(-25deg); }.score-ring>div { transform:rotate(25deg); text-align:center; }.score-ring strong { display:block; font-family:'Bricolage Grotesque'; font-size:clamp(4rem,9vw,7.5rem); line-height:.8; letter-spacing:-.08em; }.score-ring span { font-size:.9rem; font-weight:700; }
   .score-copy { flex:1; }.score-copy p { font-family:'Bricolage Grotesque'; font-size:clamp(1.4rem,3vw,2.4rem); line-height:1.18; letter-spacing:-.03em; }.score-rule { padding-top:1rem; border-top:1px solid var(--line); font-size:clamp(.7rem,1.3vw,.95rem); }.score-rule i { display:inline-block; width:.7rem; height:.7rem; background:#e4bd6b; border-radius:50%; margin-right:.35rem; }
@@ -98,7 +98,7 @@ const titles: Record<number,string> = {
   @media(max-width:600px) {
     .graphic { aspect-ratio:auto; min-height:330px; padding:1.25rem; }.graphic h2 { font-size:1.75rem; margin-bottom:.75rem; }.graphic figcaption { font-size:.65rem; }
     .ledger { min-height:195px; }.ledger-lead strong { font-size:5rem; }.ledger-rows>div { padding:0 .55rem; }.ledger-rows b { font-size:1.6rem; }
-    .approval-flow { grid-template-columns:1fr 1.5rem 1fr; min-height:200px; }.flow-start,.flow-gate { padding:.75rem; }.flow-start strong,.flow-gate strong { font-size:1.45rem; }.flow-connector { font-size:1.3rem; }.flow-note { bottom:-1.1rem; font-size:.55rem; }
+    .approval-flow { grid-template-columns:1fr 1.5rem 1fr; min-height:200px; }.flow-start,.flow-gate { padding:.75rem; }.flow-start strong,.flow-gate strong { font-size:1.45rem; }.flow-connector { font-size:1.3rem; }.flow-note { margin-top:.4rem; font-size:.56rem; text-align:left; }
     .score-ring { width:135px; border-width:16px; }.score-ring strong { font-size:3.5rem; }.score-ring span { font-size:.65rem; }.score-copy p { font-size:1.05rem; }.score-rule { font-size:.64rem; }
     .follow-sheet { min-height:190px; }.follow-date { padding:.75rem; }.follow-date strong { font-size:2rem; }.follow-date small { font-size:.65rem; }
     .audit-table>div,.proof-sheet>div { gap:.4rem; padding:.45rem; font-size:.7rem; }.audit-table strong { font-size:.85rem; }
