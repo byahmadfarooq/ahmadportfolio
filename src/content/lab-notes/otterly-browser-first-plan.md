@@ -9,7 +9,7 @@ tags:
   - web app MVP
   - product validation
 cover: /uploads/lab-note-otterly-browser-first.svg
-coverAlt: Lab Note graphic reading A link before an app install
+coverAlt: Graphic showing the planned Otterly browser test: open a link, choose a first action, and try it
 draft: false
 ---
 Otterly was a product idea about a narrow moment: someone has a task to do and cannot start. The first planned flow asked for the task, reduced it to a small first action, and helped the person begin.
