@@ -14,10 +14,12 @@ const posts = await publishedNotes();
   <section class="site-shell notes-list" aria-label="Lab Notes posts">
     {posts.length ? posts.map((post) => {
       const number = String(post.data.number).padStart(2, '0');
+      const colors = ['#77a9ef','#f5c96d','#b9d9c9','#d6a894','#aaa9d8','#efb78e','#9fb5d0','#d8bb7c','#a9cdbb','#c6a8bc'];
+      const color = colors[(post.data.number - 1) % colors.length];
       return (
         <article class="note-row">
           <a class="note-link" href={'/lab-notes/' + post.id}>
-            <div class="note-art" aria-hidden="true"><img src={post.data.cover || '/og/default.svg'} alt="" loading="lazy" decoding="async" /></div>
+            <div class="note-art" aria-hidden="true" style={`--art-bg:${color}`}><span class="art-label">LAB NOTES / {number}</span><strong>{post.data.title}</strong></div>
             <div class="note-details">
               <p class="meta"><span>Note {number}</span><time datetime={post.data.date.toISOString()}>{longDate(post.data.date)}</time></p>
               <h2>{post.data.title}</h2>
@@ -42,8 +44,9 @@ const posts = await publishedNotes();
   .notes-list { max-width: 1080px; }
   .note-row { border-top: 1px solid #d8d8dc; padding-block: clamp(1.5rem, 4vw, 2.5rem); }
   .note-link { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; color: inherit; text-decoration: none; }
-  .note-art { display: block; min-width: 0; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 16px; background: #f8f9fb; transition: transform .25s ease; }
-  .note-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .note-art { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; min-width: 0; min-height: 320px; aspect-ratio: 1200 / 630; overflow: hidden; border-radius: 16px; padding: clamp(1.3rem, 3vw, 2rem); background: var(--art-bg); color: #101d2d; transition: transform .25s ease; }
+  .art-label { font-family: 'Manrope', sans-serif; font-size: .72rem; font-weight: 800; letter-spacing: .13em; }
+  .note-art strong { max-width: 15ch; font-family: 'Bricolage Grotesque', sans-serif; font-size: clamp(2rem, 3.8vw, 3.35rem); font-weight: 750; letter-spacing: -.055em; line-height: 1.05; overflow-wrap: anywhere; }
   .note-link:hover .note-art, .note-link:focus-visible .note-art { transform: translateY(-4px); }
   .note-details { min-width: 0; }
   .meta { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 0 0 1.25rem; color: #66666b; font-size: .78rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
@@ -61,5 +64,7 @@ const posts = await publishedNotes();
     .note-art, .note-row:nth-child(even) .note-art { grid-column: 1; grid-row: 1; }
     .note-details, .note-row:nth-child(even) .note-details { grid-column: 1; grid-row: 2; }
     .note-row { padding-block: 1.5rem 2rem; }
+    .note-art { min-height: 260px; aspect-ratio: 1.4; }
+    .note-art strong { font-size: clamp(2rem, 8vw, 3rem); }
   }
 </style>
