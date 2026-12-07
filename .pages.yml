@@ -11,10 +11,11 @@ content:
     path: src/content/lab-notes
     filename: '{primary}.md'
     view:
-      fields: [title, date, draft]
+      fields: [title, number, date, draft]
     fields:
       - { name: title, label: Title, type: string, required: true }
       - { name: date, label: Date, type: date, required: true }
+      - { name: number, label: Note number, type: number, required: true }
       - { name: excerpt, label: Summary shown in Google and in the list, type: text, required: true }
       - { name: tags, label: Tags, type: string, list: true }
       - { name: cover, label: Top graphic or image, type: image, description: 'Upload or select an image to show below the title.' }
